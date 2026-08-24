@@ -58,6 +58,10 @@ public sealed class BindingsPageViewModel : ViewModelBase, IDisposable
     private string _editMapToKeyboardKeys = string.Empty;
     private string _editMapToKeyboardBehavior = "Hold";
     private readonly ObservableAsPropertyHelper<string> _editMapToKeyboardBehaviorDescription;
+    private readonly ObservableAsPropertyHelper<bool> _isMapToArrowKeysUpKeyUnrecognized;
+    private readonly ObservableAsPropertyHelper<bool> _isMapToArrowKeysDownKeyUnrecognized;
+    private readonly ObservableAsPropertyHelper<bool> _isMapToArrowKeysLeftKeyUnrecognized;
+    private readonly ObservableAsPropertyHelper<bool> _isMapToArrowKeysRightKeyUnrecognized;
     private string _editMapToArrowKeysUpKey    = "Up";
     private string _editMapToArrowKeysDownKey  = "Down";
     private string _editMapToArrowKeysLeftKey  = "Left";
@@ -109,6 +113,27 @@ public sealed class BindingsPageViewModel : ViewModelBase, IDisposable
             .WhenAnyValue(x => x.EditMapToKeyboardBehavior)
             .Select(v => MapToKeyboardBehaviors.FirstOrDefault(o => o.Value == v)?.Description ?? string.Empty)
             .ToProperty(this, x => x.EditMapToKeyboardBehaviorDescription);
+
+        // Arrow-direction key fields are free-typed with no confirm step, so validity is
+        // surfaced as a reactive ⚠ indicator rather than blocking keystrokes. A blank
+        // value is not flagged - it means "direction disabled" (see the caption in the
+        // config panel).
+        _isMapToArrowKeysUpKeyUnrecognized = this
+            .WhenAnyValue(x => x.EditMapToArrowKeysUpKey)
+            .Select(k => k.Length > 0 && !IsRecognizedKeyName(k))
+            .ToProperty(this, x => x.IsMapToArrowKeysUpKeyUnrecognized);
+        _isMapToArrowKeysDownKeyUnrecognized = this
+            .WhenAnyValue(x => x.EditMapToArrowKeysDownKey)
+            .Select(k => k.Length > 0 && !IsRecognizedKeyName(k))
+            .ToProperty(this, x => x.IsMapToArrowKeysDownKeyUnrecognized);
+        _isMapToArrowKeysLeftKeyUnrecognized = this
+            .WhenAnyValue(x => x.EditMapToArrowKeysLeftKey)
+            .Select(k => k.Length > 0 && !IsRecognizedKeyName(k))
+            .ToProperty(this, x => x.IsMapToArrowKeysLeftKeyUnrecognized);
+        _isMapToArrowKeysRightKeyUnrecognized = this
+            .WhenAnyValue(x => x.EditMapToArrowKeysRightKey)
+            .Select(k => k.Length > 0 && !IsRecognizedKeyName(k))
+            .ToProperty(this, x => x.IsMapToArrowKeysRightKeyUnrecognized);
 
         // Rebuild inputs when device selection changes
         _ = this.WhenAnyValue(x => x.SelectedDevice)
@@ -323,12 +348,18 @@ public sealed class BindingsPageViewModel : ViewModelBase, IDisposable
         set => this.RaiseAndSetIfChanged(ref _editMapToArrowKeysUpKey, (value ?? string.Empty).Trim());
     }
 
+    /// <summary>Gets whether <see cref="EditMapToArrowKeysUpKey"/> is non-blank but not a recognized key name.</summary>
+    public bool IsMapToArrowKeysUpKeyUnrecognized => _isMapToArrowKeysUpKeyUnrecognized.Value;
+
     /// <summary>Gets or sets the key name fired for the Down direction (map-to-arrow-keys action).</summary>
     public string EditMapToArrowKeysDownKey
     {
         get => _editMapToArrowKeysDownKey;
         set => this.RaiseAndSetIfChanged(ref _editMapToArrowKeysDownKey, (value ?? string.Empty).Trim());
     }
+
+    /// <summary>Gets whether <see cref="EditMapToArrowKeysDownKey"/> is non-blank but not a recognized key name.</summary>
+    public bool IsMapToArrowKeysDownKeyUnrecognized => _isMapToArrowKeysDownKeyUnrecognized.Value;
 
     /// <summary>Gets or sets the key name fired for the Left direction (map-to-arrow-keys action).</summary>
     public string EditMapToArrowKeysLeftKey
@@ -337,12 +368,18 @@ public sealed class BindingsPageViewModel : ViewModelBase, IDisposable
         set => this.RaiseAndSetIfChanged(ref _editMapToArrowKeysLeftKey, (value ?? string.Empty).Trim());
     }
 
+    /// <summary>Gets whether <see cref="EditMapToArrowKeysLeftKey"/> is non-blank but not a recognized key name.</summary>
+    public bool IsMapToArrowKeysLeftKeyUnrecognized => _isMapToArrowKeysLeftKeyUnrecognized.Value;
+
     /// <summary>Gets or sets the key name fired for the Right direction (map-to-arrow-keys action).</summary>
     public string EditMapToArrowKeysRightKey
     {
         get => _editMapToArrowKeysRightKey;
         set => this.RaiseAndSetIfChanged(ref _editMapToArrowKeysRightKey, (value ?? string.Empty).Trim());
     }
+
+    /// <summary>Gets whether <see cref="EditMapToArrowKeysRightKey"/> is non-blank but not a recognized key name.</summary>
+    public bool IsMapToArrowKeysRightKeyUnrecognized => _isMapToArrowKeysRightKeyUnrecognized.Value;
 
     /// <summary>Gets the available behavior options for the map-to-keyboard action.</summary>
     public static IReadOnlyList<KeyBehaviorOption> MapToKeyboardBehaviors => KeyBehaviorOption.All;
@@ -1063,5 +1100,9 @@ public sealed class BindingsPageViewModel : ViewModelBase, IDisposable
         _profileState.ProfileChanged -= OnProfileChanged;
         _hasProfileSubject.Dispose();
         _editMapToKeyboardBehaviorDescription.Dispose();
+        _isMapToArrowKeysUpKeyUnrecognized.Dispose();
+        _isMapToArrowKeysDownKeyUnrecognized.Dispose();
+        _isMapToArrowKeysLeftKeyUnrecognized.Dispose();
+        _isMapToArrowKeysRightKeyUnrecognized.Dispose();
     }
 }
