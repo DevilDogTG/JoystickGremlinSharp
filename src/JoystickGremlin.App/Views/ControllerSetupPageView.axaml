@@ -605,6 +605,10 @@
                                         <Button Content="+ Add"
                                                 Command="{Binding BindingEditor.AddKeyToMapToKeyboardCommand}"/>
                                     </StackPanel>
+                                    <TextBlock Text="{Binding BindingEditor.AddKeyErrorMessage}"
+                                               IsVisible="{Binding BindingEditor.AddKeyErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                               Foreground="OrangeRed"
+                                               FontSize="11"/>
                                     <ItemsControl ItemsSource="{Binding BindingEditor.MapToKeyboardKeyChips}">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate>
@@ -663,31 +667,47 @@
                                     <TextBlock Text="Map hat directions to keyboard keys (diagonals press both adjacent keys)"
                                                TextWrapping="Wrap"/>
 
-                                    <Grid ColumnDefinitions="80,*" RowDefinitions="Auto,Auto,Auto,Auto"
+                                    <Grid ColumnDefinitions="80,220,Auto" RowDefinitions="Auto,Auto,Auto,Auto"
                                           RowSpacing="6" ColumnSpacing="8">
                                         <TextBlock Grid.Row="0" Grid.Column="0" Text="↑ Up"    VerticalAlignment="Center"/>
-                                        <AutoCompleteBox Grid.Row="0" Grid.Column="1" Width="220"
+                                        <AutoCompleteBox Grid.Row="0" Grid.Column="1"
                                                          HorizontalAlignment="Left"
                                                          ItemsSource="{Binding BindingEditor.AvailableKeyNames}"
                                                          Text="{Binding BindingEditor.EditMapToArrowKeysUpKey, Mode=TwoWay}"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="2" Text="⚠"
+                                                   IsVisible="{Binding BindingEditor.IsMapToArrowKeysUpKeyUnrecognized}"
+                                                   ToolTip.Tip="Unrecognized key name - won't do anything when triggered"
+                                                   FontSize="12" VerticalAlignment="Center"/>
 
                                         <TextBlock Grid.Row="1" Grid.Column="0" Text="↓ Down"  VerticalAlignment="Center"/>
-                                        <AutoCompleteBox Grid.Row="1" Grid.Column="1" Width="220"
+                                        <AutoCompleteBox Grid.Row="1" Grid.Column="1"
                                                          HorizontalAlignment="Left"
                                                          ItemsSource="{Binding BindingEditor.AvailableKeyNames}"
                                                          Text="{Binding BindingEditor.EditMapToArrowKeysDownKey, Mode=TwoWay}"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="2" Text="⚠"
+                                                   IsVisible="{Binding BindingEditor.IsMapToArrowKeysDownKeyUnrecognized}"
+                                                   ToolTip.Tip="Unrecognized key name - won't do anything when triggered"
+                                                   FontSize="12" VerticalAlignment="Center"/>
 
                                         <TextBlock Grid.Row="2" Grid.Column="0" Text="← Left"  VerticalAlignment="Center"/>
-                                        <AutoCompleteBox Grid.Row="2" Grid.Column="1" Width="220"
+                                        <AutoCompleteBox Grid.Row="2" Grid.Column="1"
                                                          HorizontalAlignment="Left"
                                                          ItemsSource="{Binding BindingEditor.AvailableKeyNames}"
                                                          Text="{Binding BindingEditor.EditMapToArrowKeysLeftKey, Mode=TwoWay}"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="2" Text="⚠"
+                                                   IsVisible="{Binding BindingEditor.IsMapToArrowKeysLeftKeyUnrecognized}"
+                                                   ToolTip.Tip="Unrecognized key name - won't do anything when triggered"
+                                                   FontSize="12" VerticalAlignment="Center"/>
 
                                         <TextBlock Grid.Row="3" Grid.Column="0" Text="→ Right" VerticalAlignment="Center"/>
-                                        <AutoCompleteBox Grid.Row="3" Grid.Column="1" Width="220"
+                                        <AutoCompleteBox Grid.Row="3" Grid.Column="1"
                                                          HorizontalAlignment="Left"
                                                          ItemsSource="{Binding BindingEditor.AvailableKeyNames}"
                                                          Text="{Binding BindingEditor.EditMapToArrowKeysRightKey, Mode=TwoWay}"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="2" Text="⚠"
+                                                   IsVisible="{Binding BindingEditor.IsMapToArrowKeysRightKeyUnrecognized}"
+                                                   ToolTip.Tip="Unrecognized key name - won't do anything when triggered"
+                                                   FontSize="12" VerticalAlignment="Center"/>
                                     </Grid>
 
                                     <TextBlock TextWrapping="Wrap"
