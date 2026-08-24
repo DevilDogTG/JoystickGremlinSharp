@@ -105,18 +105,21 @@ public sealed class SendInputKeyboardSimulator : IKeyboardSimulator
             { "Multiply",      (0x37, false) }, { "NumPadMultiply", (0x37, false) },
             { "Divide",        (0x35, true ) }, { "NumPadDivide", (0x35, true ) },
 
-            // Punctuation / symbols
-            { "OemMinus",     (0x0C, false) }, { "Minus", (0x0C, false) },
-            { "OemPlus",      (0x0D, false) }, { "Equal", (0x0D, false) },
-            { "OemOpenBrackets", (0x1A, false) },
-            { "OemCloseBrackets",(0x1B, false) },
-            { "OemSemicolon", (0x27, false) },
-            { "OemQuotes",    (0x28, false) },
-            { "OemBackslash", (0x2B, false) },
-            { "OemComma",     (0x33, false) },
-            { "OemPeriod",    (0x34, false) },
-            { "OemQuestion",  (0x35, false) },
-            { "OemTilde",     (0x29, false) },
+            // Punctuation / symbols — each carries its literal unshifted and shifted
+            // symbol as an alias (same scan code; SendInput sends it raw regardless of
+            // shift state) so the binding-editor picker can be searched by typing the
+            // actual character instead of the internal Oem name.
+            { "OemMinus",     (0x0C, false) }, { "Minus", (0x0C, false) }, { "-", (0x0C, false) }, { "_", (0x0C, false) },
+            { "OemPlus",      (0x0D, false) }, { "Equal", (0x0D, false) }, { "=", (0x0D, false) }, { "+", (0x0D, false) },
+            { "OemOpenBrackets", (0x1A, false) }, { "[", (0x1A, false) }, { "{", (0x1A, false) },
+            { "OemCloseBrackets",(0x1B, false) }, { "]", (0x1B, false) }, { "}", (0x1B, false) },
+            { "OemSemicolon", (0x27, false) }, { ";", (0x27, false) }, { ":", (0x27, false) },
+            { "OemQuotes",    (0x28, false) }, { "'", (0x28, false) }, { "\"", (0x28, false) },
+            { "OemBackslash", (0x2B, false) }, { "\\", (0x2B, false) }, { "|", (0x2B, false) },
+            { "OemComma",     (0x33, false) }, { ",", (0x33, false) }, { "<", (0x33, false) },
+            { "OemPeriod",    (0x34, false) }, { ".", (0x34, false) }, { ">", (0x34, false) },
+            { "OemQuestion",  (0x35, false) }, { "/", (0x35, false) }, { "?", (0x35, false) },
+            { "OemTilde",     (0x29, false) }, { "`", (0x29, false) }, { "~", (0x29, false) },
         };
 
     /// <summary>
