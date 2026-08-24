@@ -32,6 +32,7 @@ public sealed class BindingsPageViewModel : ViewModelBase, IDisposable
     private readonly ILogger<BindingsPageViewModel> _logger;
     private readonly BehaviorSubject<bool> _hasProfileSubject;
     private string? _selectedKeyToAdd;
+    private string? _addKeyErrorMessage;
     private bool _syncingKeyChips;
 
     // Selection state
@@ -285,7 +286,21 @@ public sealed class BindingsPageViewModel : ViewModelBase, IDisposable
     public string? SelectedKeyToAdd
     {
         get => _selectedKeyToAdd;
-        set => this.RaiseAndSetIfChanged(ref _selectedKeyToAdd, value);
+        set
+        {
+            this.RaiseAndSetIfChanged(ref _selectedKeyToAdd, value);
+            AddKeyErrorMessage = null;
+        }
+    }
+
+    /// <summary>
+    /// Gets the error shown next to the "+ Add" button when <see cref="SelectedKeyToAdd"/>
+    /// did not resolve to a recognized key name. Cleared as soon as the field changes again.
+    /// </summary>
+    public string? AddKeyErrorMessage
+    {
+        get => _addKeyErrorMessage;
+        private set => this.RaiseAndSetIfChanged(ref _addKeyErrorMessage, value);
     }
 
     /// <summary>Gets or sets the behavior string for the map-to-keyboard action (Hold/Toggle/PressOnly/ReleaseOnly).</summary>
@@ -1009,6 +1024,12 @@ public sealed class BindingsPageViewModel : ViewModelBase, IDisposable
         var key = SelectedKeyToAdd?.Trim();
         if (string.IsNullOrEmpty(key)) return;
 
+        if (!IsRecognizedKeyName(key))
+        {
+            AddKeyErrorMessage = $"Unrecognized key: \"{key}\"";
+            return;
+        }
+
         var current = ParseKeyList(_editMapToKeyboardKeys).ToList();
         if (current.Any(k => string.Equals(k, key, StringComparison.OrdinalIgnoreCase)))
             return;
@@ -1017,6 +1038,13 @@ public sealed class BindingsPageViewModel : ViewModelBase, IDisposable
         EditMapToKeyboardKeys = string.Join(",", current);
         SelectedKeyToAdd = null;
     }
+
+    /// <summary>
+    /// Returns whether <paramref name="keyName"/> is a name the active keyboard
+    /// simulator understands, per <see cref="AvailableKeyNames"/>.
+    /// </summary>
+    private bool IsRecognizedKeyName(string keyName) =>
+        AvailableKeyNames.Contains(keyName, StringComparer.OrdinalIgnoreCase);
 
     private void RemoveKeyFromMapToKeyboard(string key)
     {
