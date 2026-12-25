@@ -1,34 +1,26 @@
 ## What's new
 
-- **Global auto-load triggers** (#71) — process triggers now live in one central list
-  (Settings → Auto-load) instead of inside each profile file. The new page shows every
-  trigger in a single table with a profile picker per row: pick the profile, pick the
-  application (running process or `.exe` path), set per-trigger options (AutoStart,
-  Stay Active, enable/disable), and order rows by priority — the first enabled match
-  wins, top to bottom.
-- **Automatic trigger migration** (#71) — triggers embedded in v11.x/v12.0 profiles are
-  lifted into the global list automatically on first start. Profile files shared from
-  older installations and copied in later are detected on the Auto-load page, which
-  offers a one-click **Migrate now**.
-- Faster profile library scans — profile files are no longer parsed for triggers on
-  every scan (#71).
-- Release notes are now curated per release instead of an auto-generated PR list (#72).
+- **Check for updates** (#74) — the About page has a new **Check for Updates** button. It asks
+  GitHub for the latest release and, if there is a newer one, offers **Download Update**, which
+  opens the installer download in your browser. The check only runs when you click it, and nothing
+  is installed by itself.
+- **Keyboard behaviors explained** (#77) — the behavior picker of **Map to Keyboard** now says in
+  plain words what Hold, Toggle, Press Only and Release Only do, and when to choose which.
+- **Punctuation keys by their symbol** (#81) — add keys such as `[`, `]`, `;`, `/`, `-` or `,` by
+  typing the character instead of a name like `OemOpenBrackets`. The old names still work. A symbol
+  stands for the physical key at its place on a US keyboard, so `{` presses the same key as `[`:
+  add `LShift` as well if you want the shifted character.
 
 ## Bug fixes
 
-- None affecting v12.0.1 functionality (fixes in this cycle applied to the new
-  auto-load feature before release).
+- A key name the app does not know is no longer accepted without a word and then never pressed.
+  **Map to Keyboard** refuses it with an "Unrecognized key" message, and the arrow key fields show a
+  ⚠ next to it.
 
 ## Breaking changes
 
-None. Existing per-profile triggers migrate automatically and losslessly; all
-per-trigger options and priority order are preserved.
+None. Profiles and settings from v12.1.0 work unchanged.
 
-## Migration guide
+## Other
 
-Nothing to do — on first launch of v12.1.0, embedded auto-load triggers move from your
-profile files into `settings.json` automatically. If you later copy in a profile from an
-older installation, open the Auto-load page and click **Migrate now** when the banner
-appears. Note: a trigger references its profile by file path, so if you move or rename a
-profile, re-point the trigger via its profile dropdown (a ⚠ marker shows next to
-unresolved entries).
+- Internal housekeeping without effect on the app: #75, #76, #78, #80.
