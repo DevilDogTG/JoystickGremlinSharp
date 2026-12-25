@@ -1067,6 +1067,13 @@ public sealed class BindingsPageViewModel : ViewModelBase, IDisposable
             return;
         }
 
+        // Key names are saved as one comma-separated string, so a literal "," would be read
+        // back as an empty entry and lost. Store the Oem name of the same physical key instead.
+        if (key == ",")
+        {
+            key = "OemComma";
+        }
+
         var current = ParseKeyList(_editMapToKeyboardKeys).ToList();
         if (current.Any(k => string.Equals(k, key, StringComparison.OrdinalIgnoreCase)))
             return;
